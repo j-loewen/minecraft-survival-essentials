@@ -1,0 +1,19 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "byteforgelabs:dirt_with_roots_recipe"
+        },
+        "tags": ["crafting_table"],
+        "ingredients": [{ "item": "minecraft:dirt" }, { "item": "minecraft:hanging_roots" }],
+        "result": {
+            "item": "minecraft:dirt_with_roots",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "minecraft:hanging_roots"
+            }
+        ]
+    }
+}
