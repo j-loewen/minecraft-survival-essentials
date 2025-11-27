@@ -1,61 +1,98 @@
-# Minecraft Bedrock Add-on Development Setup
+# **Survival Essentials - Enhanced Minecraft Survival Experience**
 
-## Initial Setup
+**Transform your Minecraft Bedrock survival gameplay with essential quality-of-life features that streamline resource gathering, construction, and exploration while preserving the core survival challenge.**
 
-Before following the installation steps, you need to configure your add-on structure:
+## 🎯 **What is Survival Essentials?**
 
-1. **Rename add-on folders**
+Survival Essentials is a comprehensive addon that enhances your Minecraft experience with carefully crafted features designed to make survival gameplay more efficient and enjoyable. Every feature is fully configurable and can be toggled on/off individually, giving you complete control over your gameplay experience.
 
-- Navigate to `resource_packs\addon` and rename the `addon` folder to your add-on name
-- Navigate to `behavior_packs\addon` and rename the `addon` folder to your add-on name
+## ⚡ **Core Features**
 
-2. **Replace placeholder variables**
-   In various files throughout your add-on, replace the following placeholders with your actual values:
+### **🔨 Excavator**
 
-- `[ADDON-NAME]` - Your add-on's display name
-- `[ADDON-DESCRIPTION]` - Brief description of your add-on
-- `[ADDON-AUTHOR]` - Your name or organization
-- `[ADDON-RESOURCE-UUID]` - Unique identifier for resource pack
-- `[ADDON-BEHAVIOR-UUID]` - Unique identifier for behavior pack
-- `[ADDON-RANDOM-UUID]` - Additional unique identifier if needed
+- Efficiently dig tunnels and mine large areas with intelligent block breaking
+- Configurable excavation size for different mining needs
+- Bypass by sneaking when you want precise control
 
-You can generate UUIDs using online tools or VS Code extensions.
+### **🌲 Lumberjack**
 
-## Prerequisites
+- Automatically chop down entire trees with a single break
+- Optional sapling replanting to maintain your forests
+- Perfect for large-scale construction projects requiring lots of wood
 
-Before you start developing your Minecraft Bedrock add-on, ensure you have the following installed:
+### **💎 Veinminer**
 
-- [Node.js](https://nodejs.org/) (LTS version recommended)
-- [Visual Studio Code](https://code.visualstudio.com/) or your preferred code editor
-- Minecraft Bedrock Edition
+- Mine entire ore veins instantly instead of breaking blocks one by one
+- Works with all ore types for efficient resource gathering
+- Great for clearing out large deposits quickly
 
-## Installation
+### **🏗️ Builder**
 
-Follow these steps to set up your development environment:
+- Construct structures by randomly placing blocks from your hotbar
+- Speeds up building projects with varied block placement
+- Ideal for creating natural-looking walls and structures
 
-1. **Install TypeScript globally**
+### **💀 Death Note**
 
-```powershell
-npm install -g typescript
-```
+- Never lose your items again! Automatically tracks your death location
+- Provides coordinates and dimension information
+- Essential for hardcore survival and adventure modes
 
-2. **Install Minecraft Script API packages**
+### **⚠️ Durability Warning**
 
-```powershell
-npm i @minecraft/server
-npm i @minecraft/server-ui
-npm i @minecraft/vanilla-data
-npm i @minecraft/math
-```
+- Get alerts when your tools and weapons are running low on durability
+- Configurable threshold settings to match your playstyle
+- Prevents valuable tools from breaking unexpectedly
 
-3. **Initialize your project**
+### **🎒 Hotbar Restocker**
 
-- Create a new folder for your add-on
-- Navigate to the folder in your terminal
-- Run `npm init -y` to create a package.json file
+- Automatically refills your hotbar with items from your inventory
+- Triggers when item quantities fall below 25% of stack size
+- Keeps your essential items always accessible during building and mining
 
-You're now ready to start developing your Minecraft Bedrock add-on!
+### **🌐 Ticking Area Manager**
 
-## Resources
+- Create personal ticking areas to keep chunks loaded
+- Each player can maintain one active ticking area
+- Configurable size in chunks for different needs
+- Perfect for automated farms and redstone contraptions
 
-For comprehensive information and assistance with Minecraft Bedrock add-on development, explore these valuable resources. The [Microsoft Learn documentation](https://learn.microsoft.com/en-us/minecraft/creator/?view=minecraft-bedrock-stable) provides official guidance and tutorials. Stay updated with the [latest NPM packages](https://waveplayz.github.io/ScriptApi-NPMs/) and reference detailed API documentation at [Bedrock Wiki](https://wiki.bedrock.dev/), [Script API Docs](https://jaylydev.github.io/scriptapi-docs/), [Vanilla Data](https://stirante.com/script/vanilla-data/), and [Math API](https://projectxero.top/sapi/original/modules/math.html). Community tools like [MC Utils](https://github.com/lpsmods/mc-utils) and official samples from [Microsoft](https://github.com/microsoft/minecraft-samples/blob/main/addon_starter/README.md) and [Mojang](https://github.com/Mojang/bedrock-samples) offer practical examples. Additionally, access vanilla game assets including [translation files](https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/texts/en_US.lang) and [textures](https://github.com/Mojang/bedrock-samples/tree/main/resource_pack/textures) for reference and customization.
+## 📖 **In-Game Guidebook**
+
+- Complete interactive guidebook accessible via a special item
+- Detailed feature explanations and configuration options
+- Built-in settings menu for easy customization
+- Admin panel for server operators
+
+## 🎮 **Player-Friendly Design**
+
+- **Fully Configurable**: Every feature can be enabled/disabled individually
+- **Bypass Options**: Sneak while mining to bypass automation features when you need precision
+- **Permission-Based**: Admin settings only accessible to operators
+- **Performance Optimized**: Efficient code ensures smooth gameplay
+- **Version Compatible**: Requires Minecraft Bedrock 1.21.101+
+
+## 🔧 **Perfect For:**
+
+- Survival world enhancement
+- Large-scale building projects
+- Efficient resource gathering
+- Quality-of-life improvements
+- Server environments with customizable player permissions
+
+## 📋 **Requirements**
+
+- Minecraft Bedrock Edition 1.21.101 or higher
+- Experimental features: "Beta APIs" enabled
+
+## 🏷️ **Version Information**
+
+Current Version: 1.0.13
+Regular updates with new features, bug fixes, and performance improvements.
+
+---
+
+**Developed by Byteforge Labs**
+_Join our Discord community for support and feedback: https://discord.gg/7dJpS39z_
+
+Transform your survival experience today while keeping the authentic Minecraft challenge intact!
