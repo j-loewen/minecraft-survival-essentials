@@ -169,7 +169,8 @@ export abstract class Guidebook {
     private static async changelog(player: PlayerHandler) {
         const form = new ModalFormData();
         form.title({ translate: "byteforgelabs:guidebook.changelog.title" });
-        form.label({ translate: "byteforgelabs:guidebook.changelog.v1-0-0" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.0" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.1-1.0.13" });
         form.submitButton({ translate: "byteforgelabs:guidebook.back" });
 
         await form.show(player.player);

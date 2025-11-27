@@ -1,9 +1,6 @@
-pack.name=Survival Essentials v1.0.12
-pack.description=Essential survival features for Minecraft
+pack.name=Survival Essentials v1.0.13
+pack.description=Essential features for survival Minecraft
 pack.author=Byteforge Labs
-
-## Death Note
-item.byteforgelabs:death_note.name=Death Note
 
 ## Guidebook
 item.byteforgelabs:survival_essentials_guidebook.name=Survival Essentials Guidebook
@@ -12,17 +9,21 @@ byteforgelabs:guidebook.description=Your ultimate guide to surviving and thrivin
 byteforgelabs:guidebook.back=Back
 byteforgelabs:guidebook.save=Save
 
+## Death Note
+item.byteforgelabs:death_note.name=Death Note
+
 ## Guidebook - Overview
 byteforgelabs:guidebook.overview.title=Overview
-byteforgelabs:guidebook.overview.description=Welcome to the Survival Essentials Guidebook! This guidebook provides you with all the information you need to make the most out of the Survival Essentials features in your Minecraft world. From understanding skillstones to mastering new tools, we've got you covered.
+byteforgelabs:guidebook.overview.description=Survival Essentials enhances your Minecraft experience with carefully crafted features designed to streamline survival gameplay without compromising its core challenges. Every feature can be individually turned on or off to suit your preferences. This comprehensive guidebook will help you master each feature, empowering you to survive, build, and thrive in your Minecraft world like never before.
 
 ## Guidebook - Feedback & Support
 byteforgelabs:guidebook.feedback.title=Feedback & Support
-byteforgelabs:guidebook.feedback.description=We value your feedback! If you have any suggestions, encounter issues, or need support regarding the Survival Essentials features, please reach out to us. Your input helps us improve and enhance your gaming experience.\n\nJoin our Discord server: https://discord.gg/7dJpS39z\nVisit our website: https://byteforgelabs.ca
+byteforgelabs:guidebook.feedback.description=We value your feedback! If you have any suggestions, encounter issues, or need support regarding the Survival Essentials features, please reach out to us. Your input helps us improve and enhance your gaming experience.\n\nJoin our Discord server: https://discord.gg/7dJpS39z
 
 ## Guidebook - Changelog
 byteforgelabs:guidebook.changelog.title=Changelog
-byteforgelabs:guidebook.changelog.v1-0-0=Version 1.0.0 - Initial release of Survival Essentials.
+byteforgelabs:guidebook.changelog.v1.0.0=§lVersion 1.0.0§r\nNew features:\n - Excavator\n - Lumberjack\n - Veinminer\n - Builder
+byteforgelabs:guidebook.changelog.v1.0.1-1.0.13=§lVersion 1.0.1 to 1.0.13§r\nNew features:\n - Death-Note\n - Ticking Area\n - Hotbar Restocker\n - Durability Warning\nVarious bug fixes and performance improvements.
 
 ## Guidebook - Credits
 byteforgelabs:guidebook.credits.title=Credits
@@ -30,34 +31,34 @@ byteforgelabs:guidebook.credits.description=Developed by Byteforge Labs. Special
 
 ## Guidebook - Admin
 byteforgelabs:guidebook.admin.title=Admin Settings
-byteforgelabs:guidebook.admin.description=Turn on or off features. All users can use the enabled features.
+byteforgelabs:guidebook.admin.description=Admin settings are visible only to world operators. Each feature can be enabled or disabled here. When a feature is enabled, all players can use it. When disabled, no one (including operators) can access that feature.
 
 ## Guidebook - Settings
 byteforgelabs:guidebook.settings.title=Settings
-byteforgelabs:guidebook.settings.description=Configure your preferences and settings here.
+byteforgelabs:guidebook.settings.description=Activate features and configure feature specific settings here.
 byteforgelabs:guidebook.settings.feature.activate=Activate
 
 byteforgelabs:guidebook.settings.feature.excavator=Excavator
 byteforgelabs:guidebook.settings.feature.excavator.title=Excavator Settings
-byteforgelabs:guidebook.settings.feature.excavator.description=The Excavator feature allows you to dig tunnels and mine resources more efficiently.
-byteforgelabs:guidebook.settings.feature.excavator.tunnel_size=Tunnel Size
+byteforgelabs:guidebook.settings.feature.excavator.description=The Excavator feature allows you to dig tunnels and mine resources more efficiently. You can bypass this feature by sneaking when mining a block.
+byteforgelabs:guidebook.settings.feature.excavator.excavation_size=Excavation Size
 
 byteforgelabs:guidebook.settings.feature.lumberjack=Lumberjack
 byteforgelabs:guidebook.settings.feature.lumberjack.title=Lumberjack Settings
-byteforgelabs:guidebook.settings.feature.lumberjack.description=The Lumberjack feature helps you chop down trees and collect wood more effectively.
+byteforgelabs:guidebook.settings.feature.lumberjack.description=The Lumberjack feature helps you chop down trees and collect wood or leaves more effectively. You can bypass this feature by sneaking when mining a block.
 byteforgelabs:guidebook.settings.feature.lumberjack.place_sapling=Place Sapling
 
 byteforgelabs:guidebook.settings.feature.veinminer=Veinminer
 byteforgelabs:guidebook.settings.feature.veinminer.title=Veinminer Settings
-byteforgelabs:guidebook.settings.feature.veinminer.description=The Veinminer feature allows you to mine entire veins of ore at once.
+byteforgelabs:guidebook.settings.feature.veinminer.description=The Veinminer feature allows you to mine entire veins of ore at once. You can bypass this feature by sneaking when mining a block.
 
 byteforgelabs:guidebook.settings.feature.builder=Builder
 byteforgelabs:guidebook.settings.feature.builder.title=Builder Settings
 byteforgelabs:guidebook.settings.feature.builder.description=The Builder feature allows you to construct structures by placing blocks from your hotbar randomly.
 
-byteforgelabs:guidebook.settings.feature.deathnote=Death Note
-byteforgelabs:guidebook.settings.feature.deathnote.title=Death Note Settings
-byteforgelabs:guidebook.settings.feature.deathnote.description=The Death Note feature helps you to find your last death location.
+byteforgelabs:guidebook.settings.feature.deathnote=Death-Note
+byteforgelabs:guidebook.settings.feature.deathnote.title=Death-Note Settings
+byteforgelabs:guidebook.settings.feature.deathnote.description=The Death-Note feature helps you to find your last death location.
 
 byteforgelabs:guidebook.settings.feature.durabilitywarning=Durability Warning
 byteforgelabs:guidebook.settings.feature.durabilitywarning.title=Durability Warning Settings
@@ -66,9 +67,9 @@ byteforgelabs:guidebook.settings.feature.durabilitywarning.durability_threshold=
 
 byteforgelabs:guidebook.settings.feature.tickingarea=Ticking Area
 byteforgelabs:guidebook.settings.feature.tickingarea.title=Ticking Area Settings
-byteforgelabs:guidebook.settings.feature.tickingarea.description=The Ticking Area feature allows you to create a ticking area around you to keep chunks loaded.
+byteforgelabs:guidebook.settings.feature.tickingarea.description=The Ticking Area feature allows you to create a ticking area around your current location to keep chunks loaded. The ticking area is centered on the player's position at the time of creation. Each player can create one ticking area.
 byteforgelabs:guidebook.settings.feature.tickingarea.size=Size in Chunks
 
 byteforgelabs:guidebook.settings.feature.hotbarrestocker=Hotbar Restocker
 byteforgelabs:guidebook.settings.feature.hotbarrestocker.title=Hotbar Restocker Settings
-byteforgelabs:guidebook.settings.feature.hotbarrestocker.description=The Hotbar Restocker feature automatically restocks your hotbar with items from your inventory.
+byteforgelabs:guidebook.settings.feature.hotbarrestocker.description=The Hotbar Restocker feature automatically restocks your hotbar with items from your inventory when the quantity falls below one-quarter of the stack size.

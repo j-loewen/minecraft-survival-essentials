@@ -14,7 +14,7 @@ type TunnelSize = {
 };
 
 export class Excavator implements iFeature {
-    private static TUNNEL_SIZES: TunnelSize[] = [
+    private static EXCAVATION_SIZES: TunnelSize[] = [
         { caption: "3x3", width: 3, height: 3, limit: 8 },
         { caption: "5x5", width: 5, height: 5, limit: 24 },
         { caption: "7x7", width: 7, height: 7, limit: 48 },
@@ -40,9 +40,9 @@ export class Excavator implements iFeature {
     public constructor(player: PlayerHandler) {
         this._settings = new Settings("excavator", player, [
             {
-                id: "tunnel_size",
+                id: "excavation_size",
                 type: FormControlType.Dropdown,
-                options: Excavator.TUNNEL_SIZES.map((size) => size.caption),
+                options: Excavator.EXCAVATION_SIZES.map((size) => size.caption),
                 text: "",
                 value: 0
             }
@@ -55,7 +55,7 @@ export class Excavator implements iFeature {
         if (this._player.isSneaking) return;
 
         const viewDirection: Vector3 = Helper.normalizeViewDirection(this._player.player.getViewDirection());
-        const tunnelSize = Excavator.TUNNEL_SIZES[this._settings.get("tunnel_size", 0) as number];
+        const excavationSize = Excavator.EXCAVATION_SIZES[this._settings.get("excavation_size", 0) as number];
         const structure = new StructureHandler(
             this._player,
             location,
@@ -63,18 +63,18 @@ export class Excavator implements iFeature {
             ["excavator"],
             {
                 from: {
-                    x: viewDirection.x !== 0 ? 0 : -(tunnelSize.width - 1) / 2,
-                    y: viewDirection.y !== 0 ? 0 : -(tunnelSize.height - 1) / 2,
-                    z: viewDirection.z !== 0 ? 0 : -(tunnelSize.width - 1) / 2
+                    x: viewDirection.x !== 0 ? 0 : -(excavationSize.width - 1) / 2,
+                    y: viewDirection.y !== 0 ? 0 : -(excavationSize.height - 1) / 2,
+                    z: viewDirection.z !== 0 ? 0 : -(excavationSize.width - 1) / 2
                 },
                 to: {
-                    x: viewDirection.x !== 0 ? 0 : (tunnelSize.width - 1) / 2,
-                    y: viewDirection.y !== 0 ? 0 : (tunnelSize.height - 1) / 2,
-                    z: viewDirection.z !== 0 ? 0 : (tunnelSize.width - 1) / 2
+                    x: viewDirection.x !== 0 ? 0 : (excavationSize.width - 1) / 2,
+                    y: viewDirection.y !== 0 ? 0 : (excavationSize.height - 1) / 2,
+                    z: viewDirection.z !== 0 ? 0 : (excavationSize.width - 1) / 2
                 }
             },
             false,
-            tunnelSize.limit
+            excavationSize.limit
         );
         const structureRemoved = await structure.break(this._player.tool.type === ToolType.Shovel ? BreakingDirection.TopToBottom : BreakingDirection.NearestToFarthest);
     }
