@@ -6,6 +6,7 @@ import { PlayerHandler } from "./handler/playerHandler.js";
 import { MinecraftBlockTypes } from "@minecraft/vanilla-data";
 import { iFeature } from "./ifeature.js";
 import { FormControlType, Settings } from "./settings.js";
+import { InventorySearchMode } from "./handler/inventoryHandler.js";
 
 export class Lumberjack implements iFeature {
     private static VALID_OVERWORLD_GROWABLE_BLOCKS = [
@@ -90,7 +91,7 @@ export class Lumberjack implements iFeature {
                 const b = new BlockHandler(this._player, { x: loc.x, y: loc.y - 1, z: loc.z });
 
                 if (this.isValidGrowableBlock(structure, b)) {
-                    if (this._player.inventory.removeItem(structure.type.sapling, 1, true)) {
+                    if (this._player.inventory?.remove(structure.type.sapling, 1, [0, 1, 2, 3, 4, 5, 6, 7, 8], InventorySearchMode.Include)) {
                         b.placeOn(structure.type.sapling, BlockSide.Top);
                     }
                 }

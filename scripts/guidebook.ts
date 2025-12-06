@@ -11,6 +11,7 @@ import { DeathNote } from "./deathnote.js";
 import { DurabilityWarning } from "./durabilitywarning.js";
 import { Tickingarea } from "./tickingarea.js";
 import { HotbarRestocker } from "./hotbarrestocker.js";
+import { Farmer } from "./farmer.js";
 
 export abstract class Guidebook {
     public static async show(player: PlayerHandler) {
@@ -97,6 +98,10 @@ export abstract class Guidebook {
         if (hotbarrestocker.settings.isAvailable) {
             buttons.push({ id: "hotbarrestocker", text: { translate: "byteforgelabs:guidebook.settings.feature.hotbarrestocker" } });
         }
+        const farmer = new Farmer(player);
+        if (farmer.settings.isAvailable) {
+            buttons.push({ id: "farmer", text: { translate: "byteforgelabs:guidebook.settings.feature.farmer" } });
+        }
 
         buttons.push({ id: "back", text: { translate: "byteforgelabs:guidebook.back" } });
 
@@ -141,6 +146,10 @@ export abstract class Guidebook {
                 if ((await hotbarrestocker.settings.show()).canceled) return;
 
                 break;
+            case "farmer":
+                if ((await farmer.settings.show()).canceled) return;
+
+                break;
         }
 
         Guidebook.show(player);
@@ -171,6 +180,7 @@ export abstract class Guidebook {
         form.title({ translate: "byteforgelabs:guidebook.changelog.title" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.0" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.1-1.0.13" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.14" });
         form.submitButton({ translate: "byteforgelabs:guidebook.back" });
 
         await form.show(player.player);
@@ -226,6 +236,9 @@ export abstract class Guidebook {
         const hotbarrestocker = new HotbarRestocker(player);
         ctrls.push(...hotbarrestocker.settings.formGlobal());
 
+        const farmer = new Farmer(player);
+        ctrls.push(...farmer.settings.formGlobal());
+
         for (const ctrl of ctrls) {
             if (ctrl.type === FormControlType.Toggle) {
                 form.toggle(ctrl.text, { defaultValue: ctrl.value as boolean });
@@ -253,6 +266,7 @@ export abstract class Guidebook {
         durabilitywarning.settings.saveGlobal(result.formValues ?? [], ctrls);
         tickingarea.settings.saveGlobal(result.formValues ?? [], ctrls);
         hotbarrestocker.settings.saveGlobal(result.formValues ?? [], ctrls);
+        farmer.settings.saveGlobal(result.formValues ?? [], ctrls);
 
         Guidebook.show(player);
     }

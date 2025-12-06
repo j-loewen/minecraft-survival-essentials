@@ -49,7 +49,7 @@ export class PlayerHandler {
     private _player: Player;
     public readonly tool: ToolHandler;
     public readonly weapon: WeaponHandler;
-    public readonly inventory: InventoryHandler;
+    public readonly inventory?: InventoryHandler;
     private _deathLocation?: { location: Vector3; dimension?: Dimension; causeOfDeath?: EntityDamageCause };
 
     /**
@@ -97,6 +97,10 @@ export class PlayerHandler {
         return this._player.isSneaking;
     }
 
+    public get selectedSlotIndex(): number {
+        return this._player.selectedSlotIndex;
+    }
+
     public get deathLocation(): { location: Vector3; dimension?: Dimension; causeOfDeath?: EntityDamageCause } | undefined {
         if (!this._deathLocation) {
             this._deathLocation = JSON.parse(this._player.getDynamicProperty("death-location") as string) || undefined;
@@ -114,7 +118,9 @@ export class PlayerHandler {
         this._player = player;
         this.tool = new ToolHandler(this._player, EquipmentSlot.Mainhand);
         this.weapon = new WeaponHandler(this._player, EquipmentSlot.Mainhand);
-        this.inventory = new InventoryHandler(this._player);
+        if (this._player.getComponent(EntityComponentTypes.Inventory)?.container) {
+            this.inventory = new InventoryHandler(this._player.getComponent(EntityComponentTypes.Inventory)?.container!);
+        }
     }
 
     /**

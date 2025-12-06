@@ -57,6 +57,13 @@ Survival Essentials is a comprehensive addon that enhances your Minecraft experi
 - Configurable size in chunks for different needs
 - Perfect for automated farms and redstone contraptions
 
+### **🌾 Farmer**
+
+- Automatically replant crops for continuous farming
+- Works with various crop types including wheat, carrots, potatoes, and beetroots
+- Maintains your farm's productivity without manual intervention
+- Bypass by sneaking when you want to harvest manually
+
 ## 📖 **In-Game Guidebook**
 
 - Complete interactive guidebook accessible via a special item
@@ -87,7 +94,7 @@ Survival Essentials is a comprehensive addon that enhances your Minecraft experi
 
 ## 🏷️ **Version Information**
 
-Current Version: 1.0.13
+Current Version: 1.0.14
 Regular updates with new features, bug fixes, and performance improvements.
 
 ---

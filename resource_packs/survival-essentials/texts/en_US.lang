@@ -1,4 +1,4 @@
-pack.name=Survival Essentials v1.0.13
+pack.name=Survival Essentials v1.0.14
 pack.description=Essential features for survival Minecraft
 pack.author=Byteforge Labs
 
@@ -18,12 +18,13 @@ byteforgelabs:guidebook.overview.description=Survival Essentials enhances your M
 
 ## Guidebook - Feedback & Support
 byteforgelabs:guidebook.feedback.title=Feedback & Support
-byteforgelabs:guidebook.feedback.description=We value your feedback! If you have any suggestions, encounter issues, or need support regarding the Survival Essentials features, please reach out to us. Your input helps us improve and enhance your gaming experience.\n\nJoin our Discord server: https://discord.gg/7dJpS39z
+byteforgelabs:guidebook.feedback.description=We value your feedback! If you have any suggestions, encounter issues, or need support regarding the Survival Essentials features, please reach out to us. Your input helps us improve and enhance your gaming experience.\n\nJoin our Discord server: https://discord.gg/gTmAfRFJkX
 
 ## Guidebook - Changelog
 byteforgelabs:guidebook.changelog.title=Changelog
 byteforgelabs:guidebook.changelog.v1.0.0=§lVersion 1.0.0§r\nNew features:\n - Excavator\n - Lumberjack\n - Veinminer\n - Builder
 byteforgelabs:guidebook.changelog.v1.0.1-1.0.13=§lVersion 1.0.1 to 1.0.13§r\nNew features:\n - Death-Note\n - Ticking Area\n - Hotbar Restocker\n - Durability Warning\nVarious bug fixes and performance improvements.
+byteforgelabs:guidebook.changelog.v1.0.14=§lVersion 1.0.14§r\nNew features:\n - Farmer\nVarious bug fixes and performance improvements.
 
 ## Guidebook - Credits
 byteforgelabs:guidebook.credits.title=Credits
@@ -73,3 +74,8 @@ byteforgelabs:guidebook.settings.feature.tickingarea.size=Size in Chunks
 byteforgelabs:guidebook.settings.feature.hotbarrestocker=Hotbar Restocker
 byteforgelabs:guidebook.settings.feature.hotbarrestocker.title=Hotbar Restocker Settings
 byteforgelabs:guidebook.settings.feature.hotbarrestocker.description=The Hotbar Restocker feature automatically restocks your hotbar with items from your inventory when the quantity falls below one-quarter of the stack size.
+
+byteforgelabs:guidebook.settings.feature.farmer=Farmer
+byteforgelabs:guidebook.settings.feature.farmer.title=Farmer Settings
+byteforgelabs:guidebook.settings.feature.farmer.description=The Farmer feature automates the replanting of crops you harvest using a hoe. You can bypass this feature by sneaking when interacting with a crop.
+byteforgelabs:guidebook.settings.feature.farmer.place_seeds=Replant Seeds

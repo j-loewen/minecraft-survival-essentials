@@ -54,7 +54,7 @@ export class DeathNote implements iFeature {
                 `§fCause of Death: ${this._player.deathLocation.causeOfDeath ? this._player.deathLocation.causeOfDeath.toString() : "Unknown"}§r`
             ]);
 
-            this._player.inventory.addItem(stack);
+            this._player.inventory?.add(stack);
             this._player.clearDeathLocation();
         }
     }

@@ -28,7 +28,7 @@ export class Builder implements iFeature {
     public async onPlayerPlaceBlock() {
         let isBlockType = false;
         let slotIndx = -1;
-        let checkedSlots: number[] = [this._player.player.selectedSlotIndex];
+        let checkedSlots: number[] = [this._player.selectedSlotIndex];
 
         while (isBlockType !== true) {
             if (checkedSlots.length >= 9) return;
@@ -37,15 +37,12 @@ export class Builder implements iFeature {
             if (checkedSlots.includes(slotIndx)) continue;
             checkedSlots.push(slotIndx);
 
-            const slot = this._player.inventory.getSlot(slotIndx);
-            if (!slot) continue;
-
-            const stack = slot.getItem();
+            const stack = this._player.inventory?.get(slotIndx);
             if (!stack) continue;
 
             isBlockType = Object.values<string>(MinecraftBlockTypes).includes(stack.type.id);
         }
 
-        this._player.inventory.swapItems(this._player.inventory.selected, slotIndx);
+        this._player.inventory?.swap(this._player.selectedSlotIndex, slotIndx);
     }
 }

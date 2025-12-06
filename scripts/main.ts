@@ -23,6 +23,7 @@ import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { DeathNote } from "./deathnote.js";
 import { DurabilityWarning } from "./durabilitywarning.js";
 import { HotbarRestocker } from "./hotbarrestocker.js";
+import { Farmer } from "./farmer.js";
 
 world.afterEvents.worldLoad.subscribe(() => {
     world.afterEvents.playerBreakBlock.subscribe(async (event: PlayerBreakBlockAfterEvent) => {
@@ -42,6 +43,11 @@ world.afterEvents.worldLoad.subscribe(() => {
         const veinminer = new Veinminer(player);
         if (veinminer.isEnabled) {
             await veinminer.onPlayerBreakBlock(event.block.location, event.brokenBlockPermutation);
+        }
+
+        const farmer = new Farmer(player);
+        if (farmer.isEnabled) {
+            await farmer.onPlayerBreakBlock(event.block.location, event.brokenBlockPermutation);
         }
 
         const durabilitywarning = new DurabilityWarning(player);
@@ -100,7 +106,7 @@ world.afterEvents.worldLoad.subscribe(() => {
         }
 
         if (player.getDynamicProperty("byteforgelabs:has_received_guidebook", false) !== true) {
-            player.inventory?.addItem("byteforgelabs:survival_essentials_guidebook", 1);
+            player.inventory?.add("byteforgelabs:survival_essentials_guidebook", 1);
             player.setDynamicProperty("byteforgelabs:has_received_guidebook", true);
         }
     });

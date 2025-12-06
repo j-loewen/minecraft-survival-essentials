@@ -1,22 +1,33 @@
 import { Container, ContainerSlot, EntityComponentTypes, EquipmentSlot, ItemStack, ItemType, Player } from "@minecraft/server";
 
+export enum InventorySearchMode {
+    Include = "include",
+    Exclude = "exclude"
+}
+
 /**
  * InventoryHandler - convenience wrapper around the player's inventory
  * container. Provides helpers for accessing slots, swapping items, and
  * adding items programmatically.
  */
 export class InventoryHandler {
-    private _player: Player;
-    public readonly slot: EquipmentSlot = EquipmentSlot.Mainhand;
-    private _inventory: Container | undefined;
+    private _container: Container;
 
     /**
-     * The currently selected hotbar slot index for the player.
+     * The size of the inventory container.
      *
      * @returns {number}
      */
-    public get selected(): number {
-        return this._player.selectedSlotIndex;
+    public get size(): number {
+        return this._container.size;
+    }
+
+    public get weight(): number {
+        return this._container.weight;
+    }
+
+    public get emptySlotsCount(): number {
+        return this._container.emptySlotsCount;
     }
 
     /**
@@ -25,110 +36,114 @@ export class InventoryHandler {
      * @param player - The Player whose inventory will be wrapped.
      * @param slot - A default equipment slot reference (unused by most methods).
      */
-    constructor(player: Player, slot: EquipmentSlot = EquipmentSlot.Mainhand) {
-        this._player = player;
-        this.slot = slot;
-
-        this._load();
-    }
-
-    /**
-     * Load the player's inventory container component into the handler.
-     */
-    private _load() {
-        this._inventory = this._player.getComponent(EntityComponentTypes.Inventory)?.container;
-    }
-
-    /**
-     * Refresh the cached inventory reference.
-     */
-    public refresh() {
-        this._load();
-    }
-
-    /**
-     * Get a container slot by index.
-     *
-     * @param idx - Slot index to retrieve.
-     * @returns The ContainerSlot or undefined when unavailable.
-     */
-    public getSlot(idx: number): ContainerSlot | undefined {
-        return this._inventory?.getSlot(idx);
+    constructor(container: Container) {
+        this._container = container;
     }
 
     /**
      * Swap items between two slots within the player's container.
      *
-     * @param slot - First slot index.
-     * @param otherSlot - Second slot index.
+     * @param fromSlot - First slot index.
+     * @param toSlot - Second slot index.
      */
-    public swapItems(slot: number, otherSlot: number) {
-        this._inventory?.swapItems(slot, otherSlot, this._inventory);
+    public swap(fromSlot: number, toSlot: number, container: Container = this._container) {
+        this._container.swapItems(fromSlot, toSlot, container);
+    }
+
+    public move(fromSlot: number, toSlot: number, container: Container = this._container) {
+        this._container.moveItem(fromSlot, toSlot, container);
+    }
+
+    public transfer(fromSlot: number, container: Container = this._container) {
+        this._container.transferItem(fromSlot, container);
     }
 
     /**
-     * Add an item to the player's inventory.
+     * Add an item to a container.
      *
      * @param itemType - Item type identifier or ItemType instance.
      * @param amount - Number of items to add (default 1).
      */
-    public addItem(itemType: string | ItemType | ItemStack, amount: number = 1) {
+    public add(itemType: string | ItemType | ItemStack, amount: number = 1) {
         if (itemType instanceof ItemStack) {
-            this._inventory?.addItem(itemType);
+            this._container.addItem(itemType);
 
             return;
         }
 
-        this._inventory?.addItem(new ItemStack(itemType, amount));
+        this._container.addItem(new ItemStack(itemType, amount));
     }
 
     /**
-     * Remove a specified amount of an item from the player's inventory.
+     * Remove a specified amount of an item from a container.
      *
      * @param itemType - Item type identifier or ItemType instance.
      * @param amount - Number of items to remove (default 1).
-     * @param onlyInHotbar - Whether to only remove the item from the hotbar.
+     * @param slots - Whether to only remove the item from the hotbar.
+     * @param mode - Whether to include or exclude the given slots (default Include).
      * @returns True if the item was successfully removed, false otherwise.
      */
-    public removeItem(itemType: string | ItemType, amount: number = 1, onlyInHotbar: boolean = false): boolean {
-        const slot = this._inventory?.find(new ItemStack(itemType, amount));
+    public remove(itemType: string | ItemType, amount: number = 1, slots: number[] = [], mode: InventorySearchMode = InventorySearchMode.Include): boolean {
+        const slot = this.find(itemType, slots, mode);
         if (!slot) return false;
 
-        if (onlyInHotbar && (slot < 0 || slot > 8)) {
-            return false;
+        let stack = this._container.getItem(slot);
+        if (!stack) return false;
+        if (stack.amount < amount) return false;
+
+        if (stack.amount <= amount) {
+            stack = undefined;
         } else {
-            let stack = this._inventory?.getItem(slot);
-            if (!stack) return false;
-            if (stack.amount < amount) return false;
-
-            if (stack.amount <= amount) {
-                stack = undefined;
-            } else {
-                stack.amount -= amount;
-            }
-
-            this._inventory?.setItem(slot, stack);
-
-            return true;
+            stack.amount -= amount;
         }
+
+        this.set(slot, stack);
+
+        return true;
     }
 
-    public findItem(itemType: string | ItemType, onlyInHotbar: boolean = false, excludeSlots: number[] = []): number {
-        for (let idx = 0; idx < (this._inventory?.size || 36); idx++) {
-            if (excludeSlots.includes(idx)) continue;
-            if (onlyInHotbar && (idx < 0 || idx > 8)) continue;
+    public clear() {
+        this._container.clearAll();
+    }
 
-            const slot = this._inventory?.getSlot(idx);
-            const stack = slot?.getItem();
+    public contains(itemType: string | ItemType | ItemStack) {
+        if (itemType instanceof ItemStack) {
+            return this._container.contains(itemType);
+        }
+
+        return this._container.contains(new ItemStack(itemType, 1));
+    }
+
+    public find(itemType: string | ItemType, slots: number[] = [], mode: InventorySearchMode = InventorySearchMode.Include): number | undefined {
+        for (let idx = 0; idx < (this.size || 36); idx++) {
+            if (mode === InventorySearchMode.Include && slots.length > 0 && !slots.includes(idx)) continue;
+            if (mode === InventorySearchMode.Exclude && slots.length > 0 && slots.includes(idx)) continue;
+
+            const stack = this.get(idx);
             if (!stack || stack.type.id !== (itemType instanceof ItemType ? itemType.id : itemType)) continue;
 
             return idx;
         }
 
-        return -1;
+        return undefined;
     }
 
-    public setItem(slotIdx: number, itemStack?: ItemStack) {
-        this._inventory?.setItem(slotIdx, itemStack);
+    public get(slot: number): ItemStack | undefined {
+        if (!slot) return undefined;
+
+        let stack = this._container.getItem(slot);
+        if (!stack) return undefined;
+
+        return stack;
+    }
+
+    public set(slot: number, itemType: string | ItemType | ItemStack | undefined, amount: number = 1) {
+        if (itemType === undefined || itemType instanceof ItemStack) {
+            this._container.setItem(slot, itemType);
+
+            return;
+        }
+
+        this._container.setItem(slot, new ItemStack(itemType, amount));
     }
 }

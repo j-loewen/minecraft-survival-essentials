@@ -105,7 +105,7 @@ export class BlockHandler {
      * @param side - The side of the block to place the item on.
      * @param override - Whether to override the block if it's not air.
      */
-    public placeOn(item: MinecraftItemTypes, side: BlockSide, override: boolean = false): void {
+    public placeOn(item: MinecraftBlockTypes, side: BlockSide, override: boolean = false): void {
         if (!this._block) return;
 
         let _block: Block | undefined;

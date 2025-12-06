@@ -1,6 +1,7 @@
 import { PlayerHandler } from "./handler/playerHandler.js";
 import { Settings } from "./settings.js";
 import { iFeature } from "./ifeature.js";
+import { InventorySearchMode } from "./handler/inventoryHandler.js";
 
 export class HotbarRestocker implements iFeature {
     private _settings: Settings;
@@ -24,28 +25,24 @@ export class HotbarRestocker implements iFeature {
     }
 
     public async onPlayerPlaceBlockOrUseItem() {
-        const idx = this._player.inventory.selected;
-        const slot = this._player.inventory.getSlot(idx);
-        if (!slot) return;
-        const stack = slot.getItem();
+        const idx = this._player.selectedSlotIndex;
+        const stack = this._player.inventory?.get(idx);
         if (!stack) return;
         if (stack.maxAmount <= 1 || stack.amount > stack.maxAmount / 4) return;
 
-        const fromIdx = this._player.inventory.findItem(stack.type, false, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
-        if (fromIdx < 0) return;
-        const fromSlot = this._player.inventory.getSlot(fromIdx);
-        if (!fromSlot) return;
-        const fromStack = fromSlot.getItem();
+        const fromIdx = this._player.inventory?.find(stack.type, [0, 1, 2, 3, 4, 5, 6, 7, 8], InventorySearchMode.Exclude);
+        if (!fromIdx) return;
+        const fromStack = this._player.inventory?.get(fromIdx);
         if (!fromStack) return;
 
         const transferAmount = Math.min(fromStack.amount, stack.maxAmount - stack.amount);
         stack.amount += transferAmount;
-        this._player.inventory.setItem(idx, stack);
+        this._player.inventory?.set(idx, stack);
         if (fromStack.amount - transferAmount <= 0) {
-            this._player.inventory.setItem(fromIdx, undefined);
+            this._player.inventory?.set(fromIdx, undefined);
         } else {
             fromStack.amount -= transferAmount;
-            this._player.inventory.setItem(fromIdx, fromStack);
+            this._player.inventory?.set(fromIdx, fromStack);
         }
     }
 }
