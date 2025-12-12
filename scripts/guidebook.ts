@@ -68,39 +68,43 @@ export abstract class Guidebook {
 
         const excavator = new Excavator(player);
         if (excavator.settings.isAvailable) {
-            buttons.push({ id: "excavator", text: { translate: "byteforgelabs:guidebook.settings.feature.excavator" } });
+            buttons.push({ id: "excavator", text: { translate: "byteforgelabs:guidebook.settings.feature.excavator" }, icon: "textures/icons/excavator.png" });
         }
         const lumberjack = new Lumberjack(player);
         if (lumberjack.settings.isAvailable) {
-            buttons.push({ id: "lumberjack", text: { translate: "byteforgelabs:guidebook.settings.feature.lumberjack" } });
+            buttons.push({ id: "lumberjack", text: { translate: "byteforgelabs:guidebook.settings.feature.lumberjack" }, icon: "textures/icons/lumberjack.png" });
         }
         const veinminer = new Veinminer(player);
         if (veinminer.settings.isAvailable) {
-            buttons.push({ id: "veinminer", text: { translate: "byteforgelabs:guidebook.settings.feature.veinminer" } });
+            buttons.push({ id: "veinminer", text: { translate: "byteforgelabs:guidebook.settings.feature.veinminer" }, icon: "textures/icons/veinminer.png" });
         }
         const builder = new Builder(player);
         if (builder.settings.isAvailable) {
-            buttons.push({ id: "builder", text: { translate: "byteforgelabs:guidebook.settings.feature.builder" } });
+            buttons.push({ id: "builder", text: { translate: "byteforgelabs:guidebook.settings.feature.builder" }, icon: "textures/icons/builder.png" });
         }
         const deathnote = new DeathNote(player);
         if (deathnote.settings.isAvailable) {
-            buttons.push({ id: "deathnote", text: { translate: "byteforgelabs:guidebook.settings.feature.deathnote" } });
+            buttons.push({ id: "deathnote", text: { translate: "byteforgelabs:guidebook.settings.feature.deathnote" }, icon: "textures/icons/death_note.png" });
         }
         const durabilitywarning = new DurabilityWarning(player);
         if (durabilitywarning.settings.isAvailable) {
-            buttons.push({ id: "durabilitywarning", text: { translate: "byteforgelabs:guidebook.settings.feature.durabilitywarning" } });
+            buttons.push({
+                id: "durabilitywarning",
+                text: { translate: "byteforgelabs:guidebook.settings.feature.durabilitywarning" },
+                icon: "textures/icons/durabilitywarning.png"
+            });
         }
         const tickingarea = new Tickingarea(player);
         if (tickingarea.settings.isAvailable) {
-            buttons.push({ id: "tickingarea", text: { translate: "byteforgelabs:guidebook.settings.feature.tickingarea" } });
+            buttons.push({ id: "tickingarea", text: { translate: "byteforgelabs:guidebook.settings.feature.tickingarea" }, icon: "textures/icons/tickingarea.png" });
         }
         const hotbarrestocker = new HotbarRestocker(player);
         if (hotbarrestocker.settings.isAvailable) {
-            buttons.push({ id: "hotbarrestocker", text: { translate: "byteforgelabs:guidebook.settings.feature.hotbarrestocker" } });
+            buttons.push({ id: "hotbarrestocker", text: { translate: "byteforgelabs:guidebook.settings.feature.hotbarrestocker" }, icon: "textures/icons/hotbarrestocker.png" });
         }
         const farmer = new Farmer(player);
         if (farmer.settings.isAvailable) {
-            buttons.push({ id: "farmer", text: { translate: "byteforgelabs:guidebook.settings.feature.farmer" } });
+            buttons.push({ id: "farmer", text: { translate: "byteforgelabs:guidebook.settings.feature.farmer" }, icon: "textures/icons/farmer.png" });
         }
 
         buttons.push({ id: "back", text: { translate: "byteforgelabs:guidebook.back" } });
@@ -180,7 +184,7 @@ export abstract class Guidebook {
         form.title({ translate: "byteforgelabs:guidebook.changelog.title" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.0" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.1-1.0.13" });
-        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.14" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.14-1.0.15" });
         form.submitButton({ translate: "byteforgelabs:guidebook.back" });
 
         await form.show(player.player);

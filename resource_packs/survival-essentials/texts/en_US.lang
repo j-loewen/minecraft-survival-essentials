@@ -1,4 +1,4 @@
-pack.name=Survival Essentials v1.0.14
+pack.name=Survival Essentials v1.0.15
 pack.description=Essential features for survival Minecraft
 pack.author=Byteforge Labs
 
@@ -24,7 +24,7 @@ byteforgelabs:guidebook.feedback.description=We value your feedback! If you have
 byteforgelabs:guidebook.changelog.title=Changelog
 byteforgelabs:guidebook.changelog.v1.0.0=§lVersion 1.0.0§r\nNew features:\n - Excavator\n - Lumberjack\n - Veinminer\n - Builder
 byteforgelabs:guidebook.changelog.v1.0.1-1.0.13=§lVersion 1.0.1 to 1.0.13§r\nNew features:\n - Death-Note\n - Ticking Area\n - Hotbar Restocker\n - Durability Warning\nVarious bug fixes and performance improvements.
-byteforgelabs:guidebook.changelog.v1.0.14=§lVersion 1.0.14§r\nNew features:\n - Farmer\nVarious bug fixes and performance improvements.
+byteforgelabs:guidebook.changelog.v1.0.14-1.0.15=§lVersion 1.0.14 to 1.0.15§r\nNew features:\n - Farmer\nVarious bug fixes and performance improvements.
 
 ## Guidebook - Credits
 byteforgelabs:guidebook.credits.title=Credits

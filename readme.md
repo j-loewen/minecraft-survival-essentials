@@ -94,7 +94,7 @@ Survival Essentials is a comprehensive addon that enhances your Minecraft experi
 
 ## 🏷️ **Version Information**
 
-Current Version: 1.0.14
+Current Version: 1.0.15
 Regular updates with new features, bug fixes, and performance improvements.
 
 ---

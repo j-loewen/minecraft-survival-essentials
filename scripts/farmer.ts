@@ -8,7 +8,8 @@ import { iFeature } from "./ifeature.js";
 import { FormControlType, Settings } from "./settings.js";
 
 export class Farmer implements iFeature {
-    private static VALID_GROWABLE_BLOCKS = [MinecraftBlockTypes.Farmland];
+    private static VALID_OVERWORLD_GROWABLE_BLOCKS = [MinecraftBlockTypes.Farmland];
+    private static VALID_NETHER_GROWABLE_BLOCKS = [MinecraftBlockTypes.SoulSand];
 
     private _settings: Settings;
     private _player: PlayerHandler;
@@ -26,21 +27,16 @@ export class Farmer implements iFeature {
     }
 
     public constructor(player: PlayerHandler) {
-        this._settings = new Settings("farmer", player, [
-            {
-                id: "place_seeds",
-                type: FormControlType.Toggle,
-                text: "",
-                value: false
-            }
-        ]);
+        this._settings = new Settings("farmer", player, []);
         this._player = player;
     }
 
-    private isValidGrowableBlock(block: BlockHandler): boolean {
+    private isValidGrowableBlock(item: MinecraftItemTypes, block: BlockHandler): boolean {
         if (!block) return false;
 
-        if (Farmer.VALID_GROWABLE_BLOCKS.includes(block.type)) {
+        if (item === MinecraftItemTypes.NetherWart && Farmer.VALID_NETHER_GROWABLE_BLOCKS.includes(block.type)) {
+            return true;
+        } else if (Farmer.VALID_OVERWORLD_GROWABLE_BLOCKS.includes(block.type)) {
             return true;
         }
 
@@ -75,17 +71,19 @@ export class Farmer implements iFeature {
                 seedBlock = MinecraftBlockTypes.Beetroot;
 
                 break;
+            case MinecraftBlockTypes.NetherWart:
+                seedItem = MinecraftItemTypes.NetherWart;
+                seedBlock = MinecraftBlockTypes.NetherWart;
+
+                break;
             default:
                 return;
         }
 
-        if (seedItem && Boolean(this._settings.get("place_seeds", false))) {
-            const b = new BlockHandler(this._player, { x: location.x, y: location.y - 1, z: location.z });
-
-            if (this.isValidGrowableBlock(b)) {
-                if (this._player.inventory?.remove(seedItem, 1, [0, 1, 2, 3, 4, 5, 6, 7, 8])) {
-                    b.placeOn(seedBlock, BlockSide.Top);
-                }
+        const b = new BlockHandler(this._player, { x: location.x, y: location.y - 1, z: location.z });
+        if (this.isValidGrowableBlock(seedItem, b)) {
+            if (this._player.inventory?.remove(seedItem, 1, [0, 1, 2, 3, 4, 5, 6, 7, 8])) {
+                b.placeOn(seedBlock, BlockSide.Top);
             }
         }
     }
