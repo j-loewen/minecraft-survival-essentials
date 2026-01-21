@@ -71,6 +71,15 @@ export class PlayerHandler {
     }
 
     /**
+     * The player's current location.
+     *
+     * @returns {Vector3}
+     */
+    public get location(): Vector3 {
+        return this._player.location;
+    }
+
+    /**
      * The player's permission level.
      *
      * @returns {PlayerPermissionLevel}
@@ -97,10 +106,20 @@ export class PlayerHandler {
         return this._player.isSneaking;
     }
 
+    /**
+     * The index of the currently selected hotbar slot (0-8).
+     *
+     * @returns {number}
+     */
     public get selectedSlotIndex(): number {
         return this._player.selectedSlotIndex;
     }
 
+    /**
+     * The player's last recorded death location, dimension, and cause of death.
+     *
+     * @returns An object containing location, dimension, and causeOfDeath, or undefined if not set.
+     */
     public get deathLocation(): { location: Vector3; dimension?: Dimension; causeOfDeath?: EntityDamageCause } | undefined {
         if (!this._deathLocation) {
             this._deathLocation = JSON.parse(this._player.getDynamicProperty("death-location") as string) || undefined;

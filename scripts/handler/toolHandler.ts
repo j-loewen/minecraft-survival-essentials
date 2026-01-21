@@ -189,6 +189,15 @@ export class ToolHandler {
     }
 
     /**
+     * Maximum durability of the currently equipped tool.
+     *
+     * @returns {number} Maximum durability. Returns 0 if durability data is unavailable.
+     */
+    public get maxDurability(): number {
+        return this._durability?.maxDurability ?? 0;
+    }
+
+    /**
      * Level of the Unbreaking enchantment on the equipped tool.
      *
      * @returns {number} Enchantment level (0 when not present).

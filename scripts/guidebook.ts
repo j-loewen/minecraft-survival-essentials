@@ -12,6 +12,7 @@ import { DurabilityWarning } from "./durabilitywarning.js";
 import { Tickingarea } from "./tickingarea.js";
 import { HotbarRestocker } from "./hotbarrestocker.js";
 import { Farmer } from "./farmer.js";
+import { StormChanneling } from "./stormchanneling.js";
 
 export abstract class Guidebook {
     public static async show(player: PlayerHandler) {
@@ -106,6 +107,10 @@ export abstract class Guidebook {
         if (farmer.settings.isAvailable) {
             buttons.push({ id: "farmer", text: { translate: "byteforgelabs:guidebook.settings.feature.farmer" }, icon: "textures/icons/farmer.png" });
         }
+        const stormChanneling = new StormChanneling(player);
+        if (stormChanneling.settings.isAvailable) {
+            buttons.push({ id: "stormchanneling", text: { translate: "byteforgelabs:guidebook.settings.feature.stormchanneling" }, icon: "textures/icons/stormchanneling.png" });
+        }
 
         buttons.push({ id: "back", text: { translate: "byteforgelabs:guidebook.back" } });
 
@@ -154,6 +159,10 @@ export abstract class Guidebook {
                 if ((await farmer.settings.show()).canceled) return;
 
                 break;
+            case "stormchanneling":
+                if ((await stormChanneling.settings.show()).canceled) return;
+
+                break;
         }
 
         Guidebook.show(player);
@@ -185,6 +194,7 @@ export abstract class Guidebook {
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.0" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.1-1.0.13" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.14-1.0.15" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.16" });
         form.submitButton({ translate: "byteforgelabs:guidebook.back" });
 
         await form.show(player.player);
@@ -243,6 +253,9 @@ export abstract class Guidebook {
         const farmer = new Farmer(player);
         ctrls.push(...farmer.settings.formGlobal());
 
+        const stormChanneling = new StormChanneling(player);
+        ctrls.push(...stormChanneling.settings.formGlobal());
+
         for (const ctrl of ctrls) {
             if (ctrl.type === FormControlType.Toggle) {
                 form.toggle(ctrl.text, { defaultValue: ctrl.value as boolean });
@@ -271,6 +284,7 @@ export abstract class Guidebook {
         tickingarea.settings.saveGlobal(result.formValues ?? [], ctrls);
         hotbarrestocker.settings.saveGlobal(result.formValues ?? [], ctrls);
         farmer.settings.saveGlobal(result.formValues ?? [], ctrls);
+        stormChanneling.settings.saveGlobal(result.formValues ?? [], ctrls);
 
         Guidebook.show(player);
     }

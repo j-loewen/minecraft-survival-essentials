@@ -94,6 +94,15 @@ export class WeaponHandler {
     }
 
     /**
+     * Maximum durability of the currently equipped item.
+     *
+     * @returns {number} Maximum durability. Returns 0 if durability data is unavailable.
+     */
+    public get maxDurability(): number {
+        return this._durability?.maxDurability ?? 0;
+    }
+
+    /**
      * Level of the Unbreaking enchantment on the equipped item.
      *
      * @returns {number} Enchantment level (0 when not present).
@@ -109,6 +118,15 @@ export class WeaponHandler {
      */
     public get looting(): number {
         return this._enchantments?.getEnchantment(MinecraftEnchantmentTypes.Looting)?.level ?? 0;
+    }
+
+    /**
+     * Level of the Channeling enchantment on the equipped item.
+     *
+     * @returns {number} Enchantment level (0 when not present).
+     */
+    public get channeling(): number {
+        return this._enchantments?.getEnchantment(MinecraftEnchantmentTypes.Channeling)?.level ?? 0;
     }
 
     /**

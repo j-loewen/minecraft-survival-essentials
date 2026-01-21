@@ -1,4 +1,4 @@
-pack.name=Survival Essentials v1.0.15
+pack.name=Survival Essentials v1.0.16
 pack.description=Essential features for survival Minecraft
 pack.author=Byteforge Labs
 
@@ -25,6 +25,7 @@ byteforgelabs:guidebook.changelog.title=Changelog
 byteforgelabs:guidebook.changelog.v1.0.0=§lVersion 1.0.0§r\nNew features:\n - Excavator\n - Lumberjack\n - Veinminer\n - Builder
 byteforgelabs:guidebook.changelog.v1.0.1-1.0.13=§lVersion 1.0.1 to 1.0.13§r\nNew features:\n - Death-Note\n - Ticking Area\n - Hotbar Restocker\n - Durability Warning\nVarious bug fixes and performance improvements.
 byteforgelabs:guidebook.changelog.v1.0.14-1.0.15=§lVersion 1.0.14 to 1.0.15§r\nNew features:\n - Farmer\nVarious bug fixes and performance improvements.
+byteforgelabs:guidebook.changelog.v1.0.16=§lVersion 1.0.16§r\nNew features:\n - Storm Channeling\nVarious bug fixes and performance improvements.
 
 ## Guidebook - Credits
 byteforgelabs:guidebook.credits.title=Credits
@@ -40,42 +41,46 @@ byteforgelabs:guidebook.settings.description=Activate features and configure fea
 byteforgelabs:guidebook.settings.feature.activate=Activate
 
 byteforgelabs:guidebook.settings.feature.excavator=Excavator
-byteforgelabs:guidebook.settings.feature.excavator.title=Excavator Settings
+byteforgelabs:guidebook.settings.feature.excavator.title=Excavator - Settings
 byteforgelabs:guidebook.settings.feature.excavator.description=The Excavator feature allows you to dig tunnels and mine resources more efficiently. You can bypass this feature by sneaking when mining a block.
 byteforgelabs:guidebook.settings.feature.excavator.excavation_size=Excavation Size
 
 byteforgelabs:guidebook.settings.feature.lumberjack=Lumberjack
-byteforgelabs:guidebook.settings.feature.lumberjack.title=Lumberjack Settings
+byteforgelabs:guidebook.settings.feature.lumberjack.title=Lumberjack - Settings
 byteforgelabs:guidebook.settings.feature.lumberjack.description=The Lumberjack feature helps you chop down trees and collect wood or leaves more effectively. You can bypass this feature by sneaking when mining a block.
 byteforgelabs:guidebook.settings.feature.lumberjack.place_sapling=Place Sapling
 
 byteforgelabs:guidebook.settings.feature.veinminer=Veinminer
-byteforgelabs:guidebook.settings.feature.veinminer.title=Veinminer Settings
+byteforgelabs:guidebook.settings.feature.veinminer.title=Veinminer - Settings
 byteforgelabs:guidebook.settings.feature.veinminer.description=The Veinminer feature allows you to mine entire veins of ore at once. You can bypass this feature by sneaking when mining a block.
 
 byteforgelabs:guidebook.settings.feature.builder=Builder
-byteforgelabs:guidebook.settings.feature.builder.title=Builder Settings
+byteforgelabs:guidebook.settings.feature.builder.title=Builder - Settings
 byteforgelabs:guidebook.settings.feature.builder.description=The Builder feature allows you to construct structures by placing blocks from your hotbar randomly.
 
 byteforgelabs:guidebook.settings.feature.deathnote=Death-Note
-byteforgelabs:guidebook.settings.feature.deathnote.title=Death-Note Settings
+byteforgelabs:guidebook.settings.feature.deathnote.title=Death-Note - Settings
 byteforgelabs:guidebook.settings.feature.deathnote.description=The Death-Note feature helps you to find your last death location.
 
 byteforgelabs:guidebook.settings.feature.durabilitywarning=Durability Warning
-byteforgelabs:guidebook.settings.feature.durabilitywarning.title=Durability Warning Settings
+byteforgelabs:guidebook.settings.feature.durabilitywarning.title=Durability Warning - Settings
 byteforgelabs:guidebook.settings.feature.durabilitywarning.description=The Durability Warning feature alerts you when your tool or weapon has a certain level of durability left.
 byteforgelabs:guidebook.settings.feature.durabilitywarning.durability_threshold=Durability Threshold
 
 byteforgelabs:guidebook.settings.feature.tickingarea=Ticking Area
-byteforgelabs:guidebook.settings.feature.tickingarea.title=Ticking Area Settings
+byteforgelabs:guidebook.settings.feature.tickingarea.title=Ticking Area - Settings
 byteforgelabs:guidebook.settings.feature.tickingarea.description=The Ticking Area feature allows you to create a ticking area around your current location to keep chunks loaded. The ticking area is centered on the player's position at the time of creation. Each player can create one ticking area.
 byteforgelabs:guidebook.settings.feature.tickingarea.size=Size in Chunks
 
 byteforgelabs:guidebook.settings.feature.hotbarrestocker=Hotbar Restocker
-byteforgelabs:guidebook.settings.feature.hotbarrestocker.title=Hotbar Restocker Settings
+byteforgelabs:guidebook.settings.feature.hotbarrestocker.title=Hotbar Restocker - Settings
 byteforgelabs:guidebook.settings.feature.hotbarrestocker.description=The Hotbar Restocker feature automatically restocks your hotbar with items from your inventory when the quantity falls below one-quarter of the stack size.
 
 byteforgelabs:guidebook.settings.feature.farmer=Farmer
-byteforgelabs:guidebook.settings.feature.farmer.title=Farmer Settings
+byteforgelabs:guidebook.settings.feature.farmer.title=Farmer - Settings
 byteforgelabs:guidebook.settings.feature.farmer.description=The Farmer feature automates the replanting of crops you harvest using a hoe. You can bypass this feature by sneaking when interacting with a crop.
 byteforgelabs:guidebook.settings.feature.farmer.place_seeds=Replant Seeds
+
+byteforgelabs:guidebook.settings.feature.stormchanneling=Storm Channeling
+byteforgelabs:guidebook.settings.feature.stormchanneling.title=Storm Channeling - Settings
+byteforgelabs:guidebook.settings.feature.stormchanneling.description=Start a thunderstorm by throwing a Channeling trident upward from the top of the world, consuming 150 (60%) durability.

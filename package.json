@@ -4,7 +4,7 @@
     "description": "Before following the installation steps, you need to configure your add-on structure:",
     "private": true,
     "devDependencies": {
-        "@minecraft/core-build-tasks": "^5.2.0",
+        "@minecraft/core-build-tasks": "^5.7.0",
         "eslint-plugin-minecraft-linting": "^2.0.2",
         "source-map": "^0.7.4",
         "ts-node": "^10.9.1",
@@ -21,9 +21,8 @@
     },
     "dependencies": {
         "@minecraft/math": "^2.2.11",
-        "@minecraft/server": "^2.3.0",
+        "@minecraft/server": "^2.4.0",
         "@minecraft/server-ui": "^2.0.0",
-        "@minecraft/vanilla-data": "^1.21.120"
+        "@minecraft/vanilla-data": "^1.21.131"
     }
 }
-

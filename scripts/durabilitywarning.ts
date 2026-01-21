@@ -3,6 +3,7 @@ import { PlayerHandler } from "./handler/playerHandler.js";
 import { FormControlType, Settings } from "./settings.js";
 import { iFeature } from "./ifeature.js";
 import { WeaponType } from "./handler/weaponHandler.js";
+import { Colour } from "./handler/colour.js";
 
 export class DurabilityWarning implements iFeature {
     private _settings: Settings;
@@ -42,12 +43,14 @@ export class DurabilityWarning implements iFeature {
 
         if (this._player.tool.type !== ToolType.None) {
             if (this._player.tool.durability + 1 <= durabilityThreshold) {
-                this._player.showActionbarMessage(`§eDurability Warning: §cYour ${this._player.tool.type} is low on durability (${this._player.tool.durability + 1} uses left)!`);
+                this._player.showActionbarMessage(
+                    `${Colour.Gold}${this._player.tool.type} ${Colour.Red}durability low! ${Colour.Gold}${this._player.tool.durability + 1}${Colour.Red} of ${this._player.tool.maxDurability} remaining.`
+                );
             }
         } else if (this._player.weapon.type !== WeaponType.None) {
             if (this._player.weapon.durability + 1 <= durabilityThreshold) {
                 this._player.showActionbarMessage(
-                    `§eDurability Warning: §cYour ${this._player.weapon.type} is low on durability (${this._player.weapon.durability + 1} uses left)!`
+                    `${Colour.Gold}${this._player.weapon.type} ${Colour.Red}durability low! ${Colour.Gold}${this._player.weapon.durability + 1}${Colour.Red} of ${this._player.weapon.maxDurability} remaining.`
                 );
             }
         }

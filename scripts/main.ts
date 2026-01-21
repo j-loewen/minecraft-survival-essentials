@@ -1,7 +1,9 @@
 import {
+    Dimension,
     EntityDieAfterEvent,
     EntityHurtAfterEvent,
     ItemUseAfterEvent,
+    ItemUseBeforeEvent,
     Player,
     PlayerBreakBlockAfterEvent,
     PlayerHotbarSelectedSlotChangeAfterEvent,
@@ -19,11 +21,13 @@ import { Excavator } from "./excavator.js";
 import { Lumberjack } from "./lumberjack.js";
 import { Veinminer } from "./veinminer.js";
 import { Builder } from "./builder.js";
-import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
+import { MinecraftDimensionTypes, MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { DeathNote } from "./deathnote.js";
 import { DurabilityWarning } from "./durabilitywarning.js";
 import { HotbarRestocker } from "./hotbarrestocker.js";
 import { Farmer } from "./farmer.js";
+import { WeaponType } from "./handler/weaponHandler.js";
+import { StormChanneling } from "./stormchanneling.js";
 
 world.afterEvents.worldLoad.subscribe(() => {
     world.afterEvents.playerBreakBlock.subscribe(async (event: PlayerBreakBlockAfterEvent) => {
@@ -145,6 +149,11 @@ world.afterEvents.worldLoad.subscribe(() => {
 
         if (event.itemStack.type.id === "byteforgelabs:survival_essentials_guidebook") {
             Guidebook.show(player);
+        }
+
+        const stormChanneling = new StormChanneling(player);
+        if (stormChanneling.isEnabled) {
+            await stormChanneling.onPlayerPlaceBlockOrUseItem();
         }
     });
 

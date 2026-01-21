@@ -64,6 +64,10 @@ Survival Essentials is a comprehensive addon that enhances your Minecraft experi
 - Maintains your farm's productivity without manual intervention
 - Bypass by sneaking when you want to harvest manually
 
+### **⚡ Storm Channeling**
+
+- Start a thunderstorm by throwing a Channeling Trident above world height upwords
+
 ## 📖 **In-Game Guidebook**
 
 - Complete interactive guidebook accessible via a special item

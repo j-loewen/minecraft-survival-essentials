@@ -93,6 +93,11 @@ export abstract class Helper {
         return base;
     }
 
+    /**
+     * Normalize a view direction vector to the nearest axis-aligned direction.
+     * @param viewDirection - The original view direction vector.
+     * @returns A new Vector3 representing the normalized direction.
+     */
     static normalizeViewDirection(viewDirection: Vector3): Vector3 {
         // Find the component with the largest absolute value
         const absX = Math.abs(viewDirection.x);
