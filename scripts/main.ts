@@ -1,18 +1,22 @@
 import {
-    Dimension,
+    CommandPermissionLevel,
+    CustomCommand,
+    CustomCommandOrigin,
+    CustomCommandResult,
+    CustomCommandStatus,
     EntityDieAfterEvent,
     EntityHurtAfterEvent,
     ItemUseAfterEvent,
-    ItemUseBeforeEvent,
     Player,
     PlayerBreakBlockAfterEvent,
     PlayerHotbarSelectedSlotChangeAfterEvent,
     PlayerInteractWithBlockAfterEvent,
-    PlayerInteractWithEntityAfterEvent,
+    PlayerInteractWithBlockBeforeEvent,
     PlayerInventoryItemChangeAfterEvent,
     PlayerLeaveAfterEvent,
     PlayerPlaceBlockAfterEvent,
     PlayerSpawnAfterEvent,
+    system,
     world
 } from "@minecraft/server";
 import { Guidebook } from "./guidebook.js";
@@ -21,13 +25,42 @@ import { Excavator } from "./excavator.js";
 import { Lumberjack } from "./lumberjack.js";
 import { Veinminer } from "./veinminer.js";
 import { Builder } from "./builder.js";
-import { MinecraftDimensionTypes, MinecraftEntityTypes } from "@minecraft/vanilla-data";
+import { MinecraftEntityTypes } from "@minecraft/vanilla-data";
 import { DeathNote } from "./deathnote.js";
 import { DurabilityWarning } from "./durabilitywarning.js";
 import { HotbarRestocker } from "./hotbarrestocker.js";
 import { Farmer } from "./farmer.js";
-import { WeaponType } from "./handler/weaponHandler.js";
 import { StormChanneling } from "./stormchanneling.js";
+import { SignHelper } from "./signhelper.js";
+
+system.beforeEvents.startup.subscribe((startupEvent) => {
+    //https://jaylydev.github.io/scriptapi-docs/latest/classes/_minecraft_server.CustomCommandRegistry.html
+
+    const settingsCommand: CustomCommand = {
+        name: "se:settings",
+        description: "Open the Survival Essentials settings menu.",
+        permissionLevel: CommandPermissionLevel.Any,
+        cheatsRequired: false
+    };
+
+    startupEvent.customCommandRegistry.registerCommand(settingsCommand, (origin: CustomCommandOrigin, args: []) => {
+        if (origin.sourceEntity?.typeId !== MinecraftEntityTypes.Player) return;
+
+        const player = PlayerHandler.get(origin.sourceEntity as Player);
+
+        system.run(() => {
+            Guidebook.show(player);
+        });
+
+        const result: CustomCommandResult = {
+            status: CustomCommandStatus.Success
+        };
+
+        return result;
+    });
+});
+
+//Books https://jaylydev.github.io/scriptapi-docs/latest/classes/_minecraft_server.ItemBookComponent.html
 
 world.afterEvents.worldLoad.subscribe(() => {
     world.afterEvents.playerBreakBlock.subscribe(async (event: PlayerBreakBlockAfterEvent) => {
@@ -67,6 +100,16 @@ world.afterEvents.worldLoad.subscribe(() => {
         const durabilitywarning = new DurabilityWarning(player);
         if (durabilitywarning.isEnabled) {
             await durabilitywarning.onPlayerBreakBlock();
+        }
+    });
+
+    world.beforeEvents.playerInteractWithBlock.subscribe(async (event: PlayerInteractWithBlockBeforeEvent) => {
+        const player = PlayerHandler.get(event.player);
+        if (!player) return;
+
+        const signhelper = new SignHelper(player);
+        if (signhelper.isEnabled) {
+            await signhelper.onPlayerInteractWithBlock(event);
         }
     });
 

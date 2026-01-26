@@ -13,6 +13,7 @@ import { Tickingarea } from "./tickingarea.js";
 import { HotbarRestocker } from "./hotbarrestocker.js";
 import { Farmer } from "./farmer.js";
 import { StormChanneling } from "./stormchanneling.js";
+import { SignHelper } from "./signhelper.js";
 
 export abstract class Guidebook {
     public static async show(player: PlayerHandler) {
@@ -111,6 +112,10 @@ export abstract class Guidebook {
         if (stormChanneling.settings.isAvailable) {
             buttons.push({ id: "stormchanneling", text: { translate: "byteforgelabs:guidebook.settings.feature.stormchanneling" }, icon: "textures/icons/stormchanneling.png" });
         }
+        const signhelper = new SignHelper(player);
+        if (signhelper.settings.isAvailable) {
+            buttons.push({ id: "signhelper", text: { translate: "byteforgelabs:guidebook.settings.feature.signhelper" }, icon: "textures/icons/signhelper.png" });
+        }
 
         buttons.push({ id: "back", text: { translate: "byteforgelabs:guidebook.back" } });
 
@@ -163,6 +168,10 @@ export abstract class Guidebook {
                 if ((await stormChanneling.settings.show()).canceled) return;
 
                 break;
+            case "signhelper":
+                if ((await signhelper.settings.show()).canceled) return;
+
+                break;
         }
 
         Guidebook.show(player);
@@ -195,6 +204,7 @@ export abstract class Guidebook {
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.1-1.0.13" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.14-1.0.15" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.16" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.17" });
         form.submitButton({ translate: "byteforgelabs:guidebook.back" });
 
         await form.show(player.player);
@@ -256,6 +266,9 @@ export abstract class Guidebook {
         const stormChanneling = new StormChanneling(player);
         ctrls.push(...stormChanneling.settings.formGlobal());
 
+        const signhelper = new SignHelper(player);
+        ctrls.push(...signhelper.settings.formGlobal());
+
         for (const ctrl of ctrls) {
             if (ctrl.type === FormControlType.Toggle) {
                 form.toggle(ctrl.text, { defaultValue: ctrl.value as boolean });
@@ -285,6 +298,7 @@ export abstract class Guidebook {
         hotbarrestocker.settings.saveGlobal(result.formValues ?? [], ctrls);
         farmer.settings.saveGlobal(result.formValues ?? [], ctrls);
         stormChanneling.settings.saveGlobal(result.formValues ?? [], ctrls);
+        signhelper.settings.saveGlobal(result.formValues ?? [], ctrls);
 
         Guidebook.show(player);
     }

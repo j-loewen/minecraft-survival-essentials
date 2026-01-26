@@ -1,4 +1,4 @@
-import { Dimension, EntityComponentTypes, EntityDamageCause, EquipmentSlot, GameMode, Player, PlayerPermissionLevel, Vector3, World } from "@minecraft/server";
+import { Dimension, EntityComponentTypes, EntityDamageCause, EquipmentSlot, GameMode, ItemStack, Player, PlayerPermissionLevel, Vector3, World } from "@minecraft/server";
 import { ToolHandler } from "./toolHandler.js";
 import { WeaponHandler } from "./weaponHandler.js";
 import { InventoryHandler } from "./inventoryHandler.js";
@@ -126,6 +126,24 @@ export class PlayerHandler {
         }
 
         return this._deathLocation;
+    }
+
+    /**
+     * The item currently equipped in the player's mainhand.
+     *
+     * @returns {ItemStack | undefined}
+     */
+    public get mainhand(): ItemStack | undefined {
+        return this._player.getComponent(EntityComponentTypes.Equippable)?.getEquipment(EquipmentSlot.Mainhand);
+    }
+
+    /**
+     * The item currently equipped in the player's offhand.
+     *
+     * @returns {ItemStack | undefined}
+     */
+    public get offhand(): ItemStack | undefined {
+        return this._player.getComponent(EntityComponentTypes.Equippable)?.getEquipment(EquipmentSlot.Offhand);
     }
 
     /**

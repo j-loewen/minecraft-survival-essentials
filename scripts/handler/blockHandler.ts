@@ -1,4 +1,4 @@
-import { Block, BlockPermutation, BlockType, GameMode, ItemStack, Vector3 } from "@minecraft/server";
+import { Block, BlockPermutation, BlockType, GameMode, ItemStack, Vector3, world } from "@minecraft/server";
 import { MinecraftBlockTypes, MinecraftEntityTypes, MinecraftItemTypes } from "@minecraft/vanilla-data";
 import { ToolHandler } from "./toolHandler.js";
 import { PlayerHandler } from "./playerHandler.js";
@@ -74,7 +74,10 @@ export class BlockHandler {
         if (this._block.isAir) return;
         if (this._isCreativeMode) return this._block.setType(MinecraftBlockTypes.Air);
 
+        //TODO: LootManager
+        //https://jaylydev.github.io/scriptapi-docs/latest/classes/_minecraft_server.LootTableManager.html
         const drops = DropsHandler.getForBlock(this._permutation.type.id, tool?.silktouch ?? 0, tool?.fortune ?? 0);
+        //const drops = world.getLootTableManager().generateLootFromBlockPermutation(this._permutation, this._player.mainhand) || [];
 
         this._block.setType(MinecraftBlockTypes.Air);
 

@@ -68,6 +68,13 @@ Survival Essentials is a comprehensive addon that enhances your Minecraft experi
 
 - Start a thunderstorm by throwing a Channeling Trident above world height upwords
 
+### ** 🪧 Sign Helper**
+
+- Converts single characters (0-9, A-Z, +-!?) into large sign representations
+- Write the character on the first line of the sign
+- Use a Stick on the sign to convert
+- Perfect for creating visible signage and displays
+
 ## 📖 **In-Game Guidebook**
 
 - Complete interactive guidebook accessible via a special item

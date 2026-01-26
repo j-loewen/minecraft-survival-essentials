@@ -1,4 +1,4 @@
-pack.name=Survival Essentials v1.0.16
+pack.name=Survival Essentials v1.0.17
 pack.description=Essential features for survival Minecraft
 pack.author=Byteforge Labs
 
@@ -26,6 +26,7 @@ byteforgelabs:guidebook.changelog.v1.0.0=§lVersion 1.0.0§r\nNew features:\n - 
 byteforgelabs:guidebook.changelog.v1.0.1-1.0.13=§lVersion 1.0.1 to 1.0.13§r\nNew features:\n - Death-Note\n - Ticking Area\n - Hotbar Restocker\n - Durability Warning\nVarious bug fixes and performance improvements.
 byteforgelabs:guidebook.changelog.v1.0.14-1.0.15=§lVersion 1.0.14 to 1.0.15§r\nNew features:\n - Farmer\nVarious bug fixes and performance improvements.
 byteforgelabs:guidebook.changelog.v1.0.16=§lVersion 1.0.16§r\nNew features:\n - Storm Channeling\nVarious bug fixes and performance improvements.
+byteforgelabs:guidebook.changelog.v1.0.17=§lVersion 1.0.17§r\nNew features:\n - Sign Helper.
 
 ## Guidebook - Credits
 byteforgelabs:guidebook.credits.title=Credits
@@ -84,3 +85,7 @@ byteforgelabs:guidebook.settings.feature.farmer.place_seeds=Replant Seeds
 byteforgelabs:guidebook.settings.feature.stormchanneling=Storm Channeling
 byteforgelabs:guidebook.settings.feature.stormchanneling.title=Storm Channeling - Settings
 byteforgelabs:guidebook.settings.feature.stormchanneling.description=Start a thunderstorm by throwing a Channeling trident upward from the top of the world, consuming 150 (60%) durability.
+
+byteforgelabs:guidebook.settings.feature.signhelper=Sign Helper
+byteforgelabs:guidebook.settings.feature.signhelper.title=Sign Helper - Settings
+byteforgelabs:guidebook.settings.feature.signhelper.description=The Sign Helper feature assists you in creating and editing signs more efficiently. It converts a single 0-9, A-Z, +-!? in Large representation of the character. Just write the character on the first line of the sign and use a Stick on the Sign to convert.
