@@ -204,7 +204,7 @@ export abstract class Guidebook {
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.1-1.0.13" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.14-1.0.15" });
         form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.16" });
-        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.17" });
+        form.label({ translate: "byteforgelabs:guidebook.changelog.v1.0.17-1.0.18" });
         form.submitButton({ translate: "byteforgelabs:guidebook.back" });
 
         await form.show(player.player);

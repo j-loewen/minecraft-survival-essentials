@@ -1,4 +1,4 @@
-pack.name=Survival Essentials v1.0.17
+pack.name=Survival Essentials v1.0.18
 pack.description=Essential features for survival Minecraft
 pack.author=Byteforge Labs
 
@@ -26,7 +26,7 @@ byteforgelabs:guidebook.changelog.v1.0.0=§lVersion 1.0.0§r\nNew features:\n - 
 byteforgelabs:guidebook.changelog.v1.0.1-1.0.13=§lVersion 1.0.1 to 1.0.13§r\nNew features:\n - Death-Note\n - Ticking Area\n - Hotbar Restocker\n - Durability Warning\nVarious bug fixes and performance improvements.
 byteforgelabs:guidebook.changelog.v1.0.14-1.0.15=§lVersion 1.0.14 to 1.0.15§r\nNew features:\n - Farmer\nVarious bug fixes and performance improvements.
 byteforgelabs:guidebook.changelog.v1.0.16=§lVersion 1.0.16§r\nNew features:\n - Storm Channeling\nVarious bug fixes and performance improvements.
-byteforgelabs:guidebook.changelog.v1.0.17=§lVersion 1.0.17§r\nNew features:\n - Sign Helper.
+byteforgelabs:guidebook.changelog.v1.0.17-1.0.18=§lVersion 1.0.17 to 1.0.18§r\nNew features:\n - Sign Helper\nVarious bug fixes.
 
 ## Guidebook - Credits
 byteforgelabs:guidebook.credits.title=Credits
