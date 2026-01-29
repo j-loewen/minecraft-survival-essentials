@@ -24,7 +24,7 @@ export abstract class Guidebook {
         buttons.push({ id: "overview", text: { translate: "byteforgelabs:guidebook.overview.title" }, icon: "textures/icons/info.png" });
         buttons.push({ id: "settings", text: { translate: "byteforgelabs:guidebook.settings.title" }, icon: "textures/icons/settings.png" });
         if (player.permissionLevel >= PlayerPermissionLevel.Operator) {
-            buttons.push({ id: "admin", text: { translate: "byteforgelabs:guidebook.admin.title" }, icon: "textures/icons/admin.png" });
+            buttons.push({ id: "global", text: { translate: "byteforgelabs:guidebook.global.title" }, icon: "textures/icons/global.png" });
         }
         buttons.push({ id: "changelog", text: { translate: "byteforgelabs:guidebook.changelog.title" }, icon: "textures/icons/changelog.png" });
         buttons.push({ id: "feedback", text: { translate: "byteforgelabs:guidebook.feedback.title" }, icon: "textures/icons/feedback.png" });
@@ -46,8 +46,8 @@ export abstract class Guidebook {
             case "settings":
                 Guidebook.settings(player);
                 break;
-            case "admin":
-                Guidebook.admin(player);
+            case "global":
+                Guidebook.global(player);
                 break;
             case "changelog":
                 Guidebook.changelog(player);
@@ -221,17 +221,16 @@ export abstract class Guidebook {
         Guidebook.show(player);
     }
 
-    private static async admin(player: PlayerHandler) {
+    private static async global(player: PlayerHandler) {
         const form = new ModalFormData();
         const world = WorldHandler.get();
 
-        form.title({ translate: "byteforgelabs:guidebook.admin.title" });
-
+        form.title({ translate: "byteforgelabs:guidebook.global.title" });
         const ctrls: FormControl[] = [
             {
                 id: "--description--",
                 type: FormControlType.Label,
-                text: { translate: `byteforgelabs:guidebook.admin.description` },
+                text: { translate: `byteforgelabs:guidebook.global.description` },
                 value: ""
             }
         ];

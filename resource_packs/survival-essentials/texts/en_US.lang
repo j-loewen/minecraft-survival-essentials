@@ -32,9 +32,9 @@ byteforgelabs:guidebook.changelog.v1.0.17-1.0.18=§lVersion 1.0.17 to 1.0.18§r\
 byteforgelabs:guidebook.credits.title=Credits
 byteforgelabs:guidebook.credits.description=Developed by Byteforge Labs. Special thanks to our community for their support and feedback.
 
-## Guidebook - Admin
-byteforgelabs:guidebook.admin.title=Admin Settings
-byteforgelabs:guidebook.admin.description=Admin settings are visible only to world operators. Each feature can be enabled or disabled here. When a feature is enabled, all players can use it. When disabled, no one (including operators) can access that feature.
+## Guidebook - Global
+byteforgelabs:guidebook.global.title=Global Settings
+byteforgelabs:guidebook.global.description=Global settings are visible only to world operators. Each feature can be enabled or disabled here. When a feature is enabled, all players can use it. When disabled, no one (including operators) can access that feature.
 
 ## Guidebook - Settings
 byteforgelabs:guidebook.settings.title=Settings
