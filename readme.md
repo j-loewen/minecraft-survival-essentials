@@ -2,6 +2,8 @@
 
 **Transform your Minecraft Bedrock survival gameplay with essential quality-of-life features that streamline resource gathering, construction, and exploration while preserving the core survival challenge.**
 
+[Achivement Friendly]
+
 ## 🎯 **What is Survival Essentials?**
 
 Survival Essentials is a comprehensive addon that enhances your Minecraft experience with carefully crafted features designed to make survival gameplay more efficient and enjoyable. Every feature is fully configurable and can be toggled on/off individually, giving you complete control over your gameplay experience.
@@ -105,8 +107,7 @@ Survival Essentials is a comprehensive addon that enhances your Minecraft experi
 
 ## 🏷️ **Version Information**
 
-Current Version: 1.0.15
-Regular updates with new features, bug fixes, and performance improvements.
+Current Version: 1.0.19
 
 ---
 
